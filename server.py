@@ -20,6 +20,7 @@ routes = {
         },
         "message": "Welcome to the Networking Example API!"
     },
+    "/form": {"title": "Form Page", "body": open("form.html").read()}
 }
 
 class MyServer(BaseHTTPRequestHandler):
@@ -49,6 +50,8 @@ class MyServer(BaseHTTPRequestHandler):
             self.end_headers()
             message = self.load_template("404 Not Found", "The page you are looking for does not exist.")
             self.wfile.write(bytes(message, "utf-8"))
+    def do_POST(self):
+        
 
 if __name__ == "__main__":
     webServer = HTTPServer(("localhost", 5000), MyServer)
