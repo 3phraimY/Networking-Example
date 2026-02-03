@@ -51,7 +51,24 @@ class MyServer(BaseHTTPRequestHandler):
             message = self.load_template("404 Not Found", "The page you are looking for does not exist.")
             self.wfile.write(bytes(message, "utf-8"))
     def do_POST(self):
-        
+        if self.path == "/post":
+            content_length = int(self.headers['Content-Length'])
+            post_data = self.rfile.read(content_length).decode('utf-8')
+            params = dict(x.split('=') for x in post_data.split('&'))
+            username = params.get('username', 'Guest')
+
+            self.send_response(200)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+            message = self.load_template("Form Submitted", f"Hello, {username}! Your form has been submitted.")
+            self.wfile.write(bytes(message, "utf-8"))
+        else:
+            self.send_response(404)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+            message = self.load_template("404 Not Found", "The page you are looking for does not exist.")
+            self.wfile.write(bytes(message, "utf-8"))
+
 
 if __name__ == "__main__":
     webServer = HTTPServer(("localhost", 5000), MyServer)
