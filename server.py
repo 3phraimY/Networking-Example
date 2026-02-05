@@ -82,11 +82,9 @@ class MyServer(BaseHTTPRequestHandler):
             else:
                 users.append({"username": username, "password": password})
                 save_users(users)
-                message = self.load_template("Signup Successful", f"Account created for {username}. You can now <a href='/login'>login</a>.")
-                self.send_response(200)
-                self.send_header("Content-type", "text/html")
+                self.send_response(302)
+                self.send_header("Location", "/login")
                 self.end_headers()
-                self.wfile.write(bytes(message, "utf-8"))
 
         elif self.path == "/login":
             for user in users:
